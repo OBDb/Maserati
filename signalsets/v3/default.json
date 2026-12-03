@@ -1049,7 +1049,7 @@
     {"id": "MASERATI_INPUT_SHFT_SPD", "path": "Movement", "fmt": {"bix": 48,  "len": 8, "max": 8160,              "mul": 32,                        "unit": "rpm"     }, "name": "Input shaft speed"},
     {"id": "MASERATI_CMD_OIL_P",      "path": "Engine",   "fmt": {"bix": 128, "len": 8, "max": 25.5,                         "div": 10,             "unit": "bars"    }, "name": "Commanded oil pressure"},
     {"id": "MASERATI_ACT_OIL_P",      "path": "Engine",   "fmt": {"bix": 144, "len": 8, "max": 12.75,                        "div": 20,             "unit": "bars"    }, "name": "Actual oil pressure"},
-    {"id": "MASERATI_ATF_T",          "path": "Engine",   "fmt": {"bix": 168, "len": 8, "max": 205,   "min": -50,                       "add": -50, "unit": "celsius" }, "name": "Transmission fluid temperature", "suggestedMetric": "transmissionFluidTemperature"}
+    {"id": "MASERATI_ATF_T_V2",       "path": "Engine",   "fmt": {"bix": 168, "len": 8, "max": 205,   "min": -50,                       "add": -50, "unit": "celsius" }, "name": "Transmission fluid temperature", "suggestedMetric": "transmissionFluidTemperature"}
   ]},
 { "hdr": "6A9", "rax": "689", "fcm1": true, "din": "03", "dbg": true, "cmd": {"21": "C8"}, "freq": 0.25,
   "signals": [
@@ -3529,7 +3529,7 @@
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"21": "0A"}, "freq": 5,
   "signals": [
     {"id": "MASERATI_TRANS_T_VAR_2_7E1", "path": "Transmission", "fmt": {"bix": 128, "len": 8, "max": 401, "min": -58, "mul": 9, "div": 5, "add": -58, "unit": "fahrenheit" }, "name": "Transmission temperature, variant 2"},
-    {"id": "MASERATI_TRANS_T_VAR_2",     "path": "Transmission", "fmt": {"bix": 128, "len": 8, "max": 401, "min": -58, "mul": 9, "div": 5, "add": -58, "unit": "fahrenheit" }, "name": "Transmission temperature, variant 2", "suggestedMetric": "transmissionFluidTemperature"}
+    {"id": "MASERATI_TRANS_T_VAR_2_V2",  "path": "Transmission", "fmt": {"bix": 128, "len": 8, "max": 401, "min": -58, "mul": 9, "div": 5, "add": -58, "unit": "fahrenheit" }, "name": "Transmission temperature, variant 2", "suggestedMetric": "transmissionFluidTemperature"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "fcm1": true, "dbg": true, "cmd": {"21": "18"}, "freq": 5,
   "signals": [
@@ -3574,9 +3574,9 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "04FE"}, "freq": 5,
   "signals": [
-    {"id": "MASERATI_TRANS_T_VAR_2_V2", "path": "Transmission", "fmt": { "len": 8, "max": 419, "min": -40, "mul": 9,   "div": 5, "add": -40, "unit": "fahrenheit" }, "name": "Transmission temperature, variant 2"},
-    {"id": "MASERATI_ATF_T_V2",         "path": "Transmission", "fmt": { "len": 8, "max": 300, "min": -30, "mul": 1.8,           "add": -40, "unit": "fahrenheit" }, "name": "Transmission temperature",            "suggestedMetric": "transmissionFluidTemperature"},
-    {"id": "MASERATI_ATF_T_2",          "path": "Transmission", "fmt": { "len": 8, "max": 300, "min": -30, "mul": 1.8,           "add": -40, "unit": "fahrenheit" }, "name": "Transmission temperature"}
+    {"id": "MASERATI_ATF_T",         "path": "Transmission", "fmt": { "len": 8, "max": 300, "min": -30, "mul": 1.8,           "add": -40, "unit": "fahrenheit" }, "name": "Transmission temperature",            "suggestedMetric": "transmissionFluidTemperature"},
+    {"id": "MASERATI_TRANS_T_VAR_2", "path": "Transmission", "fmt": { "len": 8, "max": 419, "min": -40, "mul": 9,   "div": 5, "add": -40, "unit": "fahrenheit" }, "name": "Transmission temperature, variant 2"},
+    {"id": "MASERATI_ATF_T_2",       "path": "Transmission", "fmt": { "len": 8, "max": 300, "min": -30, "mul": 1.8,           "add": -40, "unit": "fahrenheit" }, "name": "Transmission temperature"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "08DF"}, "freq": 5,
   "signals": [
@@ -3595,7 +3595,7 @@
     {"id": "MASERATI_ATF_T_7E1_2",  "path": "Transmission", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Transmission fluid temperature"},
     {"id": "MASERATI_ATF_T_7E1_V2", "path": "Transmission", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Transmission fluid temperature", "suggestedMetric": "transmissionFluidTemperature"}
   ]},
-{ "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "5503"}, "freq": 0.25,
+{ "hdr": "7E1", "rax": "7E9", "fcm1": true, "dbg": true, "cmd": {"22": "5503"}, "freq": 0.25,
   "signals": [
     {"id": "MASERATI_CURRENT_GEAR_RAW_CNT", "path": "Transmission", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Current gear, raw count"},
     {"id": "MASERATI_GEAR", "path": "Transmission", "name": "Current gear", "description": "The automatic transmission gear.", "suggestedMetric": "gear", "fmt": {"bix": 4, "len": 4, "map": {
@@ -3708,7 +3708,8 @@
   ]},
 { "hdr": "DA10", "rax": "10", "dbg": true, "cmd": {"22": "1892"}, "freq": 1,
   "signals": [
-    {"id": "MASERATI_KNOCK_V_CYL_2", "path": "Battery", "fmt": { "len": 16, "max": 327675, "mul": 5, "unit": "millivolts" }, "name": "Knock voltage, cylinder 2"}
+    {"id": "MASERATI_KNOCK_V_CYL_2_RAW", "path": "Battery", "fmt": { "len": 16, "max": 65535,            "unit": "scalar"     }, "name": "Knock voltage, cylinder 2, raw"},
+    {"id": "MASERATI_KNOCK_V_CYL_2",     "path": "Battery", "fmt": { "len": 16, "max": 327675, "mul": 5, "unit": "millivolts" }, "name": "Knock voltage, cylinder 2"}
   ]},
 { "hdr": "DA10", "rax": "10", "dbg": true, "cmd": {"22": "1893"}, "freq": 1,
   "signals": [
@@ -3802,7 +3803,8 @@
   ]},
 { "hdr": "DA10", "rax": "10", "dbg": true, "cmd": {"22": "192B"}, "freq": 1,
   "signals": [
-    {"id": "MASERATI_CRUISE_CTRL_TGT", "path": "Engine", "fmt": { "len": 16, "max": 65535, "unit": "kilometersPerHour" }, "name": "Cruise control, target"}
+    {"id": "MASERATI_CRUISE_CTRL_TGT_RAW", "path": "Engine", "fmt": { "len": 16, "max": 65535, "unit": "scalar"            }, "name": "Cruise control, target, raw"},
+    {"id": "MASERATI_CRUISE_CTRL_TGT",     "path": "Engine", "fmt": { "len": 16, "max": 65535, "unit": "kilometersPerHour" }, "name": "Cruise control, target"}
   ]},
 { "hdr": "DA10", "rax": "10", "din": "03", "dbg": true, "cmd": {"22": "192D"}, "freq": 1,
   "signals": [
@@ -3846,7 +3848,8 @@
   ]},
 { "hdr": "DA10", "rax": "10", "din": "03", "dbg": true, "cmd": {"22": "1955"}, "freq": 30,
   "signals": [
-    {"id": "MASERATI_BATT_V_ECU", "path": "Battery", "fmt": { "len": 16, "max": 20, "div": 2000, "unit": "volts" }, "name": "Battery voltage"}
+    {"id": "MASERATI_BATT_V_ECU",     "path": "Battery", "fmt": { "len": 16, "max": 20,    "div": 2000, "unit": "volts"  }, "name": "Battery voltage"},
+    {"id": "MASERATI_BATT_V_ECU_RAW", "path": "Battery", "fmt": { "len": 16, "max": 65535,              "unit": "scalar" }, "name": "Battery voltage, raw"}
   ]},
 { "hdr": "DA10", "rax": "10", "dbg": true, "cmd": {"22": "1959"}, "freq": 1,
   "signals": [
